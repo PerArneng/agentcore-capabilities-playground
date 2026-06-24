@@ -6,3 +6,6 @@ temp/
 
 # Local CDK deploy outputs (resource IDs/ARNs, deployment-specific)
 agentcorecap/agentcore/cdk/support-outputs.json
+
+# skill-creator optimization scratch
+.claude/skills/*-workspace/
