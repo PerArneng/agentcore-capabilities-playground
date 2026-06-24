@@ -1,0 +1,62 @@
+{
+  "$schema": "https://schema.agentcore.aws.dev/v1/agentcore.json",
+  "name": "agentcorecap",
+  "version": 1,
+  "managedBy": "CDK",
+  "tags": {
+    "agentcore:created-by": "agentcore-cli",
+    "agentcore:project-name": "agentcorecap"
+  },
+  "runtimes": [],
+  "memories": [],
+  "knowledgeBases": [],
+  "credentials": [
+    {
+      "authorizerType": "OAuthCredentialProvider",
+      "name": "agentcorecap_obo_cred",
+      "discoveryUrl": "https://gojaeacua55ej5nyg3w5cqfjs40jburk.lambda-url.us-east-1.on.aws/.well-known/openid-configuration",
+      "scopes": [
+        "downstream/read"
+      ],
+      "vendor": "CustomOauth2"
+    }
+  ],
+  "evaluators": [],
+  "onlineEvalConfigs": [],
+  "agentCoreGateways": [
+    {
+      "name": "agentcorecap-gw-iam",
+      "protocolType": "MCP",
+      "description": "Gateway for agentcorecap-gw",
+      "targets": [
+        {
+          "name": "downstream",
+          "targetType": "openApiSchema",
+          "outboundAuth": {
+            "type": "OAUTH",
+            "credentialName": "agentcorecap_obo_cred"
+          },
+          "schemaSource": {
+            "inline": {
+              "path": "agentcore/schemas/downstream-openapi.json"
+            }
+          }
+        }
+      ],
+      "authorizerType": "AWS_IAM",
+      "enableSemanticSearch": true,
+      "exceptionLevel": "NONE"
+    }
+  ],
+  "policyEngines": [],
+  "configBundles": [],
+  "abTests": [],
+  "harnesses": [
+    {
+      "name": "agentcorecap_h",
+      "path": "app/agentcorecap_h"
+    }
+  ],
+  "datasets": [],
+  "payments": []
+}

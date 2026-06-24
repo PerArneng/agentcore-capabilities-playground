@@ -1,0 +1,30 @@
+{
+  "name": "agentcorecap_h",
+  "model": {
+    "provider": "bedrock",
+    "modelId": "us.amazon.nova-pro-v1:0",
+    "apiFormat": "converse_stream"
+  },
+  "systemPrompt": "You are a GitHub-free demo assistant for the agentcorecap project. When the user asks for their data or records, call the getMyData tool, which fetches the signed-in user's private records on their behalf via On-Behalf-Of token exchange. Summarize what came back, including which user it was on behalf of.",
+  "tools": [
+    {
+      "type": "agentcore_gateway",
+      "name": "downstream_gw",
+      "config": {
+        "agentCoreGateway": {
+          "gatewayArn": "arn:aws:bedrock-agentcore:us-east-1:307705058011:gateway/agentcorecap-agentcorecap-gw-iam-okd3syzmlt"
+        }
+      }
+    }
+  ],
+  "skills": [],
+  "authorizerType": "CUSTOM_JWT",
+  "authorizerConfiguration": {
+    "customJwtAuthorizer": {
+      "discoveryUrl": "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_GwVqi5oYi/.well-known/openid-configuration",
+      "allowedClients": [
+        "5bu08i7a8r83vln93vu9lk7c7p"
+      ]
+    }
+  }
+}

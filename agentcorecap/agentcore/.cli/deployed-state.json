@@ -1,0 +1,42 @@
+{
+  "targets": {
+    "default": {
+      "resources": {
+        "mcp": {
+          "gateways": {
+            "agentcorecap-gw-iam": {
+              "gatewayId": "agentcorecap-agentcorecap-gw-iam-okd3syzmlt",
+              "gatewayArn": "arn:aws:bedrock-agentcore:us-east-1:307705058011:gateway/agentcorecap-agentcorecap-gw-iam-okd3syzmlt",
+              "gatewayUrl": "https://agentcorecap-agentcorecap-gw-iam-okd3syzmlt.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp",
+              "targets": {
+                "downstream": {
+                  "targetId": "WYRM8TQP7X"
+                }
+              }
+            }
+          }
+        },
+        "credentials": {
+          "agentcorecap_obo_cred": {
+            "credentialProviderArn": "arn:aws:bedrock-agentcore:us-east-1:307705058011:token-vault/default/oauth2credentialprovider/agentcorecap_obo_cred",
+            "clientSecretArn": "arn:aws:secretsmanager:us-east-1:307705058011:secret:bedrock-agentcore-identity!default/oauth2/agentcorecap_obo_cred-d8d9cae7-nUvK3d",
+            "callbackUrl": "https://bedrock-agentcore.us-east-1.amazonaws.com/identities/oauth2/callback/f986bbbe-19c8-4894-a349-e05f861b5ea8"
+          }
+        },
+        "harnesses": {
+          "agentcorecap_h": {
+            "harnessId": "agentcorecap_agentcorecap_h-R6WkizPPUb",
+            "harnessArn": "arn:aws:bedrock-agentcore:us-east-1:307705058011:harness/agentcorecap_agentcorecap_h-R6WkizPPUb",
+            "roleArn": "arn:aws:iam::307705058011:role/agentcorecap_agentcorecap_h",
+            "status": "READY",
+            "harnessVersion": 7,
+            "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-east-1:307705058011:runtime/harness_agentcorecap_agentcorecap_h-hhOOzNB16k",
+            "provisioner": "cloudformation"
+          }
+        },
+        "stackName": "AgentCore-agentcorecap-default",
+        "deployHash": "83d13d3c11605a2a"
+      }
+    }
+  }
+}

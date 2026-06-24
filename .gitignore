@@ -1,2 +1,8 @@
 # Local environment
 .env
+
+# Temporary files
+temp/
+
+# Local CDK deploy outputs (resource IDs/ARNs, deployment-specific)
+agentcorecap/agentcore/cdk/support-outputs.json

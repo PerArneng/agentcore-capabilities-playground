@@ -1,0 +1,40 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "agentcorecap downstream resource API",
+    "description": "Protected resource the agent reaches on behalf of the signed-in user via an OBO token.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    { "url": "https://vouxg7qf4zyqihluglduuufoie0onfpm.lambda-url.us-east-1.on.aws" }
+  ],
+  "paths": {
+    "/me/data": {
+      "get": {
+        "operationId": "getMyData",
+        "summary": "Get the signed-in user's private data",
+        "description": "Returns records that belong to the authenticated user. Requires an OBO access token with scope downstream/read.",
+        "responses": {
+          "200": {
+            "description": "The user's data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": { "type": "string" },
+                    "onBehalfOf": { "type": "string" },
+                    "actor": { "type": "string" },
+                    "scope": { "type": "string" },
+                    "data": { "type": "array", "items": { "type": "object" } }
+                  }
+                }
+              }
+            }
+          },
+          "403": { "description": "Token missing, invalid, or lacking the required scope" }
+        }
+      }
+    }
+  }
+}
